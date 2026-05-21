@@ -94,11 +94,35 @@ body::before{
 }
 
 .signin{
-    left:60px;
+    left: 60px;
 }
 
 .signup{
     right:60px;
+}
+/* Disable sticky hover on mobile */
+@media (hover:none){
+
+    .top-buttons:has(.signin:hover) .signin{
+        left:20%;
+        transform:none;
+    }
+
+    .top-buttons:has(.signin:hover) .signup{
+        opacity:1;
+        transform:none;
+    }
+
+    .top-buttons:has(.signup:hover) .signup{
+        right:20%;
+        left:auto;
+        transform:none;
+    }
+
+    .top-buttons:has(.signup:hover) .signin{
+        opacity:1;
+        transform:none;
+    }
 }
 
 /* HOVER EFFECTS */
@@ -132,7 +156,7 @@ body::before{
 /* FORM CONTAINER */
 .form-container{
     position:relative;
-    height:320px;
+    height:350px;
     overflow:hidden;
     transition:height 1s ease;
 }
@@ -215,7 +239,23 @@ body::before{
     font-weight:600;
     border:1px solid transparent;
 }
+.Create{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin-top:10px;
+    margin-bottom:18px;
 
+}
+.Create a{
+    text-decoration:none;
+    color:white;
+    font-size:16px;
+}
+.Create a:hover{
+    text-decoration:underline;
+    
+}
 /* OPTIONS */
 .options{
     display:flex;
@@ -467,6 +507,11 @@ College Complaint Management<br> System
             </div>
 
             <button class="login-btn" type="submit">Login</button>
+            <div class="Create">
+                <a href="#" onclick="showRegister(); return false;">Create New Account?</a>
+
+            </div>
+            
 
         </form>
 
@@ -593,7 +638,7 @@ College Complaint Management<br> System
 function showLogin(){
     setActive("loginForm");
     document.getElementById("topButtons").classList.remove("hidden-btns");
-    document.getElementById("formContainer").style.height = "320px";
+    document.getElementById("formContainer").style.height = "350px";
     resetForgot();
 }
 
@@ -606,18 +651,15 @@ function showRegister(){
 
     hideMsg("messageBox");
 
-    const container =
-    document.getElementById("formContainer");
+    const container =document.getElementById("formContainer");
 
     /* smooth container expansion */
     container.style.height = "620px";
 
     /* add delayed appearance */
-    const registerForm =
-    document.getElementById("registerForm");
+    const registerForm =document.getElementById("registerForm");
 
-    registerForm.style.transition =
-    "all 2s ease";
+    registerForm.style.transition ="all 2s ease";
 }
 
 function showForgot(){
@@ -681,7 +723,7 @@ function goToStep(n){
     document.querySelectorAll(".fp-step").forEach(s => s.classList.remove("active"));
     document.getElementById("fpStep"+n).classList.add("active");
 
-    const heights = { 1: 320, 2: 400, 3: 320 };
+    const heights = { 1: 350, 2: 400, 3: 300 };
     document.getElementById("formContainer").style.height = (heights[n] || 320) + "px";
 }
 
