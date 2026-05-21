@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>College Complaint Management System</title>
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+/* BODY */
+body{
+    min-height:100vh;
+    padding:40px 30px;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    background-image:url("bg.png");
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+
+    position:relative;
+}
+
+/* DARK OVERLAY */
+body::before{
+    content:"";
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.55);
+    z-index:-1;
+}
+
+/* TITLE */
+.title{
+    font-size:40px;
+    line-height:1.1;
+    margin-bottom:20px;
+    text-align:center;
+    color:white;
+}
+
+/* CONTAINER */
+.container{
+    width:500px;
+    margin:20px auto;
+    padding:40px;
+    border-radius:20px;
+
+    background:rgba(255,255,255,0.08);
+
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+
+    border:1px solid rgba(255,255,255,0.15);
+
+    box-shadow:0 8px 32px rgba(0,0,0,0.35);
+}
+
+.left-section{
+    width:100%;
+}
+
+/* TOP BUTTONS */
+.top-buttons{
+    position:relative;
+    width:100%;
+    height:60px;
+    margin-bottom:5px;
+}
+
+.top-buttons button{
+    position:absolute;
+    top:0;
+    background:none;
+    border:none;
+    color:white;
+    font-size:28px;
+    cursor:pointer;
+    transition:all 1s ease;
+}
+
+.signin{
+    left:20%;
+}
+
+.signup{
+    right:20%;
+}
+
+/* HOVER EFFECTS */
+.top-buttons:has(.signin:hover) .signin{
+    left:50%;
+    transform:translateX(-50%) scale(1.4);
+}
+
+.top-buttons:has(.signin:hover) .signup{
+    opacity:0;
+    transform:translateX(100px);
+}
+
+.top-buttons:has(.signup:hover) .signup{
+    left:50%;
+    transform:translateX(-50%) scale(1.4);
+}
+
+.top-buttons:has(.signup:hover) .signin{
+    opacity:0;
+    transform:translateX(-100px);
+}
+
+/* Hide top buttons when forgot password is active */
+.top-buttons.hidden-btns{
+    opacity:0;
+    pointer-events:none;
+    transition:opacity 0.4s ease;
+}
+
+/* FORM CONTAINER */
+.form-container{
+    position:relative;
+    height:320px;
+    overflow:hidden;
+    transition:height 1s ease;
+}
+
+/* FORM */
+.form{
+    position:absolute;
+    width:100%;
+    top:0;
+    left:0;
+    transition:all 1s ease;
+    opacity:0;
+    pointer-events:none;
+}
+
+/* LOGIN FORM */
+#loginForm{
+    transform:translateX(-100%);
+    padding-top:40px;
+}
+
+#loginForm.active{
+    transform:translateX(0%);
+    opacity:1;
+    pointer-events:all;
+}
+
+/* REGISTER FORM */
+#registerForm{
+    transform:translateX(100%);
+}
+
+#registerForm.active{
+    transform:translateX(0%);
+    opacity:1;
+    pointer-events:all;
+}
+
+/* FORGOT PASSWORD FORM */
+#forgotForm{
+    transform:translateY(60px);
+    padding-top:10px;
+}
+
+#forgotForm.active{
+    transform:translateY(0%);
+    opacity:1;
+    pointer-events:all;
+}
+
+/* LABELS */
+.form-label{
+    display:block;
+    color:white;
+    font-size:18px;
+    margin-bottom:8px;
+    margin-left:5px;
+}
+
+/* INPUT BOX */
+.input-box{
+    width:100%;
+    padding:14px 18px;
+    border:none;
+    border-radius:25px;
+    margin-bottom:14px;
+    font-size:15px;
+    outline:none;
+    background:rgba(255,255,255,0.9);
+}
+
+/* MESSAGE BOX */
+.msg-box{
+    display:none;
+    padding:14px 18px;
+    border-radius:12px;
+    margin-top:5px;
+    margin-bottom:12px;
+    font-size:15px;
+    font-weight:600;
+    border:1px solid transparent;
+}
+
+/* OPTIONS */
+.options{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:5px;
+    margin-bottom:18px;
+}
+
+.remember{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    color:white;
+    font-size:16px;
+}
+
+.options a{
+    text-decoration:none;
+    color:white;
+    font-size:16px;
+}
+
+.options a:hover{
+    text-decoration:underline;
+}
+/* smooth downward movement */
+.options .role-section #registerForm .login-btn{
+    transition:all 1s ease;
+}
+
+/* ROLE SECTION */
+.role-section{
+    margin-top:10px;
+    margin-bottom:25px;
+}
+
+.role-title{
+    color:white;
+    font-size:18px;
+    margin-bottom:12px;
+    margin-left:5px;
+}
+
+/* ROLE BUTTONS */
+.role-buttons{
+    display:flex;
+    justify-content:space-between;
+    gap:15px;
+    padding:0 5px;
+}
+
+.role-btn{
+    flex:1;
+    text-align:center;
+    background:rgba(255,255,255,0.85);
+    padding:10px 0;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:16px;
+    transition:0.3s;
+    border:2px solid transparent;
+}
+
+/* ACTIVE ROLE */
+input[type="radio"]:checked + .role-btn{
+    background:rgb(6,18,43);
+    color:white;
+    font-weight:bold;
+    transform:scale(1.05);
+    border:2px solid white;
+}
+
+/* BUTTON */
+.login-btn{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:25px;
+    background:white;
+    font-size:18px;
+    cursor:pointer;
+    margin-top:10px;
+    transition:1s;
+}
+
+.login-btn:hover{
+    background:#dcdcdc;
+}
+
+/* ── FORGOT PASSWORD EXTRAS ── */
+
+/* Back arrow button */
+.back-btn{
+    background:none;
+    border:none;
+    color:rgba(255,255,255,0.75);
+    font-size:15px;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    gap:6px;
+    margin-bottom:18px;
+    padding:0;
+    transition:color 0.8s;
+}
+
+.back-btn:hover{
+    color:white;
+}
+
+.back-btn svg{
+    width:16px;
+    height:16px;
+    stroke:currentColor;
+    fill:none;
+    stroke-width:2.2;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+}
+
+/* Forgot heading */
+.forgot-heading{
+    color:white;
+    font-size:26px;
+    font-weight:700;
+    margin-bottom:6px;
+}
+
+.forgot-sub{
+    color:rgba(255,255,255,0.6);
+    font-size:14px;
+    margin-bottom:26px;
+    line-height:1.5;
+}
+
+/* OTP row */
+.otp-row{
+    display:flex;
+    gap:10px;
+    margin-bottom:14px;
+}
+
+.otp-row .input-box{
+    margin-bottom:0;
+    flex:1;
+}
+
+.otp-send-btn{
+    white-space:nowrap;
+    padding:0 18px;
+    border:none;
+    border-radius:25px;
+    background:rgba(255,255,255,0.9);
+    font-size:14px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.8s;
+    color:#111;
+}
+
+.otp-send-btn:hover{
+    background:white;
+}
+
+.otp-send-btn:disabled{
+    opacity:0.5;
+    cursor:not-allowed;
+}
+
+/* OTP boxes */
+.otp-boxes{
+    display:flex;
+    gap:10px;
+    margin-bottom:16px;
+    justify-content:center;
+}
+
+.otp-boxes input{
+    width:52px;
+    height:52px;
+    text-align:center;
+    font-size:22px;
+    font-weight:700;
+    border:none;
+    border-radius:12px;
+    background:rgba(255,255,255,0.9);
+    outline:none;
+    transition:box-shadow 0.8s;
+}
+
+.otp-boxes input:focus{
+    box-shadow:0 0 0 3px rgba(255,255,255,0.5);
+}
+
+/* Countdown */
+.countdown{
+    text-align:center;
+    font-size:13px;
+    color:rgba(255,255,255,0.55);
+    margin-bottom:14px;
+    min-height:18px;
+}
+
+/* Step sections */
+.fp-step{
+    display:none;
+}
+.fp-step.active{
+    display:block;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1 class="title">
+College Complaint Management<br> System
+</h1>
+
+<div class="container">
+<div class="left-section">
+
+    <!-- TOP BUTTONS -->
+    <div class="top-buttons" id="topButtons">
+        <button class="signin" onclick="showLogin()">Sign In</button>
+        <button class="signup" onclick="showRegister()">Sign Up</button>
+    </div>
+
+    <!-- FORM CONTAINER -->
+    <div class="form-container" id="formContainer">
+
+        <!-- ── LOGIN FORM ── -->
+        <form id="loginForm" class="form active" onsubmit="return false;">
+
+            <label class="form-label">Username</label>
+            <input type="text" placeholder="Username" class="input-box" required>
+
+            <label class="form-label">Password</label>
+            <input type="password" placeholder="Password" class="input-box" required>
+
+            <div class="options">
+                <label class="remember">
+                    <input type="checkbox">
+                    Remember me
+                </label>
+                <a href="#" onclick="showForgot(); return false;">Forgot Password?</a>
+            </div>
+
+            <button class="login-btn" type="submit">Login</button>
+
+        </form>
+
+        <!-- ── REGISTER FORM ── -->
+        <form id="registerForm" class="form" onsubmit="validatePassword(event)">
+
+            <label class="form-label">Full Name</label>
+            <input type="text" placeholder="Full name" class="input-box" required>
+
+            <label class="form-label">Email Address</label>
+            <input type="email" placeholder="abc@gmail.com" class="input-box" required>
+
+            <label class="form-label">Create Password</label>
+            <input type="password" placeholder="Password" id="password" class="input-box" required>
+
+            <label class="form-label">Confirm Password</label>
+            <input type="password" placeholder="Confirm Password" id="confirmPassword" class="input-box" required>
+
+            <div id="messageBox" class="msg-box"></div>
+
+            <div class="options">
+                <label class="remember">
+                    <input type="checkbox">
+                    Remember me
+                </label>
+                <a href="#" onclick="showLogin(); return false;">Already have acc?</a>
+            </div>
+
+            <!-- ROLE SECTION -->
+            <div class="role-section">
+                <div class="role-title">Roles</div>
+                <div class="role-buttons">
+                    <input type="radio" name="role" id="student" hidden required>
+                    <label for="student" class="role-btn">Student</label>
+
+                    <input type="radio" name="role" id="admin" hidden>
+                    <label for="admin" class="role-btn">Admin</label>
+
+                    <input type="radio" name="role" id="staff" hidden>
+                    <label for="staff" class="role-btn">Staff</label>
+                </div>
+            </div>
+
+            <button class="login-btn" type="submit">Register</button>
+
+        </form>
+
+        <!-- ── FORGOT PASSWORD FORM ── -->
+        <div id="forgotForm" class="form">
+
+            <!-- Back button -->
+            <button class="back-btn" onclick="showLogin()">
+                <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+                Back to Sign In
+            </button>
+
+            <!-- STEP 1 : Enter email + send OTP -->
+            <div id="fpStep1" class="fp-step active">
+                <div class="forgot-heading">Forgot Password?</div>
+                <div class="forgot-sub">Enter your registered email address and we'll send you a one-time code to reset your password.</div>
+
+                <label class="form-label">Email Address</label>
+                <div class="otp-row">
+                    <input type="email" id="fpEmail" placeholder="abc@college.edu" class="input-box">
+                    <button class="otp-send-btn" id="sendOtpBtn" onclick="sendOtp()">Send OTP</button>
+                </div>
+
+                <div id="fpMsg1" class="msg-box"></div>
+            </div>
+
+            <!-- STEP 2 : Enter OTP -->
+            <div id="fpStep2" class="fp-step">
+                <div class="forgot-heading">Check your email</div>
+                <div class="forgot-sub" id="fpSentTo">A 4-digit code was sent to your email.</div>
+
+                <div class="otp-boxes">
+                    <input type="text" maxlength="1" class="otp-digit" oninput="otpNext(this,0)">
+                    <input type="text" maxlength="1" class="otp-digit" oninput="otpNext(this,1)">
+                    <input type="text" maxlength="1" class="otp-digit" oninput="otpNext(this,2)">
+                    <input type="text" maxlength="1" class="otp-digit" oninput="otpNext(this,3)">
+                </div>
+
+                <div class="countdown" id="countdown"></div>
+
+                <div id="fpMsg2" class="msg-box"></div>
+
+                <button class="login-btn" onclick="verifyOtp()">Verify Code</button>
+
+                <div style="text-align:center;margin-top:14px;" >
+                    <a href="#" style="color:rgba(255,255,255,0.6);font-size:14px;text-decoration:none;" id="resendLink" onclick="resendOtp(); return false;">
+                        Resend code
+                    </a>
+                </div>
+            </div>
+
+            <!-- STEP 3 : Set new password -->
+            <div id="fpStep3" class="fp-step">
+                <div class="forgot-heading">New Password</div>
+                <div class="forgot-sub">Choose a strong password for your account.</div>
+
+                <label class="form-label">New Password</label>
+                <input type="password" id="newPassword" placeholder="New password" class="input-box">
+
+                <label class="form-label">Confirm Password</label>
+                <input type="password" id="newConfirmPassword" placeholder="Confirm password" class="input-box">
+
+                <div id="fpMsg3" class="msg-box"></div>
+
+                <button class="login-btn" onclick="resetPassword()">Reset Password</button>
+            </div>
+
+        </div>
+        <!-- end forgotForm -->
+
+    </div>
+</div>
+</div>
+
+<script>
+
+/* ─────────────────────────────────────────
+   NAVIGATION
+───────────────────────────────────────── */
+function showLogin(){
+    setActive("loginForm");
+    document.getElementById("topButtons").classList.remove("hidden-btns");
+    document.getElementById("formContainer").style.height = "320px";
+    resetForgot();
+}
+
+function showRegister(){
+
+    setActive("registerForm");
+
+    document.getElementById("topButtons")
+    .classList.remove("hidden-btns");
+
+    hideMsg("messageBox");
+
+    const container =
+    document.getElementById("formContainer");
+
+    /* smooth container expansion */
+    container.style.height = "620px";
+
+    /* add delayed appearance */
+    const registerForm =
+    document.getElementById("registerForm");
+
+    registerForm.style.transition =
+    "all 2s ease";
+}
+
+function showForgot(){
+    setActive("forgotForm");
+    document.getElementById("topButtons").classList.add("hidden-btns");
+    document.getElementById("formContainer").style.height = "320px";
+}
+
+function setActive(id){
+    document.querySelectorAll(".form").forEach(f => f.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+}
+
+/* ─────────────────────────────────────────
+   REGISTER: PASSWORD VALIDATION
+───────────────────────────────────────── */
+function validatePassword(event){
+    event.preventDefault();
+
+    let password        = document.getElementById("password").value;
+    let confirmPassword = document.getElementById("confirmPassword").value;
+    let messageBox      = document.getElementById("messageBox");
+
+    messageBox.style.display = "block";
+    document.getElementById("formContainer").style.height = "650px";
+
+    if(password.length < 6){
+        showMsg(messageBox, "Password must be at least 6 characters long!", "error");
+        return;
+    }
+
+    if(password !== confirmPassword){
+        showMsg(messageBox, "Passwords do not match!", "error");
+        return;
+    }
+
+    showMsg(messageBox, "Account created successfully!", "success");
+}
+
+/* ─────────────────────────────────────────
+   FORGOT PASSWORD STATE
+───────────────────────────────────────── */
+let generatedOtp   = "";
+let countdownTimer = null;
+
+function resetForgot(){
+    goToStep(1);
+    document.getElementById("fpEmail").value = "";
+    document.querySelectorAll(".otp-digit").forEach(i => i.value = "");
+    document.getElementById("newPassword").value        = "";
+    document.getElementById("newConfirmPassword").value = "";
+    hideMsg("fpMsg1"); hideMsg("fpMsg2"); hideMsg("fpMsg3");
+    clearInterval(countdownTimer);
+    document.getElementById("countdown").textContent = "";
+    document.getElementById("sendOtpBtn").disabled = false;
+    document.getElementById("resendLink").style.opacity = "1";
+    document.getElementById("resendLink").style.pointerEvents = "auto";
+}
+
+function goToStep(n){
+    document.querySelectorAll(".fp-step").forEach(s => s.classList.remove("active"));
+    document.getElementById("fpStep"+n).classList.add("active");
+
+    const heights = { 1: 320, 2: 400, 3: 320 };
+    document.getElementById("formContainer").style.height = (heights[n] || 320) + "px";
+}
+
+/* ─────────────────────────────────────────
+   STEP 1 : SEND OTP
+───────────────────────────────────────── */
+function sendOtp(){
+    const email = document.getElementById("fpEmail").value.trim();
+
+    if(!email || !email.includes("@")){
+        showMsg("fpMsg1", "Please enter a valid email address.", "error");
+        return;
+    }
+
+    hideMsg("fpMsg1");
+
+    /* Generate 4-digit OTP (simulated) */
+    generatedOtp = String(Math.floor(1000 + Math.random() * 9000));
+
+    /* In a real app you'd POST to your server here.
+       For demo we log it to the console. */
+    console.log("Demo OTP:", generatedOtp);
+
+    showMsg("fpMsg1", "OTP sent! (Check console for demo code)", "success");
+
+    document.getElementById("fpSentTo").textContent =
+        "A 4-digit code was sent to " + email;
+
+    /* Lock button briefly */
+    const btn = document.getElementById("sendOtpBtn");
+    btn.disabled = true;
+
+    setTimeout(() => {
+        goToStep(2);
+        startCountdown(60);
+    }, 800);
+}
+
+function resendOtp(){
+    const link = document.getElementById("resendLink");
+    if(link.style.opacity === "0.4") return;
+
+    generatedOtp = String(Math.floor(1000 + Math.random() * 9000));
+    console.log("Resent OTP:", generatedOtp);
+
+    document.querySelectorAll(".otp-digit").forEach(i => i.value = "");
+    hideMsg("fpMsg2");
+
+    showMsg("fpMsg2", "A new code has been sent.", "success");
+    startCountdown(60);
+}
+
+/* ─────────────────────────────────────────
+   OTP BOXES: auto-focus next
+───────────────────────────────────────── */
+function otpNext(el, idx){
+    el.value = el.value.replace(/\D/g,"");       /* digits only */
+    const boxes = document.querySelectorAll(".otp-digit");
+    if(el.value && idx < 3) boxes[idx+1].focus();
+}
+
+/* ─────────────────────────────────────────
+   STEP 2 : VERIFY OTP
+───────────────────────────────────────── */
+function verifyOtp(){
+    const digits = [...document.querySelectorAll(".otp-digit")].map(i => i.value).join("");
+
+    if(digits.length < 4){
+        showMsg("fpMsg2", "Please enter all 4 digits.", "error");
+        return;
+    }
+
+    if(digits !== generatedOtp){
+        showMsg("fpMsg2", "Incorrect code. Please try again.", "error");
+        return;
+    }
+
+    clearInterval(countdownTimer);
+    document.getElementById("countdown").textContent = "";
+    showMsg("fpMsg2", "Code verified!", "success");
+
+    setTimeout(() => goToStep(3), 700);
+}
+
+/* ─────────────────────────────────────────
+   STEP 3 : RESET PASSWORD
+───────────────────────────────────────── */
+function resetPassword(){
+    const np  = document.getElementById("newPassword").value;
+    const ncp = document.getElementById("newConfirmPassword").value;
+
+    if(np.length < 6){
+        showMsg("fpMsg3", "Password must be at least 6 characters.", "error");
+        return;
+    }
+
+    if(np !== ncp){
+        showMsg("fpMsg3", "Passwords do not match!", "error");
+        return;
+    }
+
+    showMsg("fpMsg3", "Password reset successfully! Redirecting…", "success");
+
+    setTimeout(() => showLogin(), 1800);
+}
+
+/* ─────────────────────────────────────────
+   COUNTDOWN TIMER
+───────────────────────────────────────── */
+function startCountdown(seconds){
+    clearInterval(countdownTimer);
+    const el    = document.getElementById("countdown");
+    const link  = document.getElementById("resendLink");
+
+    link.style.opacity       = "0.4";
+    link.style.pointerEvents = "none";
+
+    let remaining = seconds;
+    el.textContent = "Resend code in " + remaining + "s";
+
+    countdownTimer = setInterval(() => {
+        remaining--;
+        if(remaining <= 0){
+            clearInterval(countdownTimer);
+            el.textContent           = "";
+            link.style.opacity       = "1";
+            link.style.pointerEvents = "auto";
+        } else {
+            el.textContent = "Resend code in " + remaining + "s";
+        }
+    }, 1000);
+}
+
+/* ─────────────────────────────────────────
+   MESSAGE HELPER
+───────────────────────────────────────── */
+function showMsg(elOrId, text, type){
+    const el = typeof elOrId === "string"
+        ? document.getElementById(elOrId)
+        : elOrId;
+
+    el.style.display = "block";
+    el.innerHTML     = text;
+
+    if(type === "error"){
+        el.style.background = "rgba(255,0,0,0.12)";
+        el.style.border     = "1px solid rgba(255,0,0,0.4)";
+        el.style.color      = "#ff8080";
+    } else {
+        el.style.background = "rgba(0,255,170,0.10)";
+        el.style.border     = "1px solid rgba(0,255,170,0.35)";
+        el.style.color      = "#7fffd4";
+    }
+}
+
+function hideMsg(id){
+    const el = document.getElementById(id);
+    if(el) el.style.display = "none";
+}
+
+</script>
+</body>
+</html>
