@@ -1,0 +1,461 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+/* BODY */
+body{
+    min-height:100vh;
+    padding:40px 30px;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    background-image:url("bg.png");
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+
+    position:relative;
+}
+
+/* DARK OVERLAY */
+body::before{
+    content:"";
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.55);
+    z-index:-1;
+}
+
+/* TITLE */
+.title{
+    font-size:40px;
+    line-height:1.1;
+    margin-bottom:20px;
+    text-align:center;
+    color:white;
+}
+
+/* CONTAINER */
+.container{
+    width:500px;
+    margin:20px auto;
+    padding:40px;
+    border-radius:20px;
+
+    background:rgba(255,255,255,0.08);
+
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+
+    border:1px solid rgba(255,255,255,0.15);
+
+    box-shadow:0 8px 32px rgba(0,0,0,0.35);
+}
+
+.left-section{
+    width:100%;
+}
+
+/* TOP BUTTONS */
+.top-buttons{
+    position:relative;
+    width:100%;
+    height:60px;
+    margin-bottom:5px;
+}
+
+.top-buttons button{
+    position:absolute;
+    top:0;
+    background:none;
+    border:none;
+    color:white;
+    font-size:28px;
+    cursor:pointer;
+    transition:all 1s ease;
+}
+
+.signin{
+    left: 60px;
+}
+
+.signup{
+    right:60px;
+}
+/* Disable sticky hover on mobile */
+@media (hover:none){
+
+    .top-buttons:has(.signin:hover) .signin{
+        left:20%;
+        transform:none;
+    }
+
+    .top-buttons:has(.signin:hover) .signup{
+        opacity:1;
+        transform:none;
+    }
+
+    .top-buttons:has(.signup:hover) .signup{
+        right:20%;
+        left:auto;
+        transform:none;
+    }
+
+    .top-buttons:has(.signup:hover) .signin{
+        opacity:1;
+        transform:none;
+    }
+}
+
+/* HOVER EFFECTS */
+.top-buttons:has(.signin:hover) .signin{
+    left:50%;
+    transform:translateX(-50%) scale(1.4);
+}
+
+.top-buttons:has(.signin:hover) .signup{
+    opacity:0;
+    transform:translateX(100px);
+}
+
+.top-buttons:has(.signup:hover) .signup{
+    left:50%;
+    transform:translateX(-50%) scale(1.4);
+}
+
+.top-buttons:has(.signup:hover) .signin{
+    opacity:0;
+    transform:translateX(-100px);
+}
+
+/* Hide top buttons when forgot password is active */
+.top-buttons.hidden-btns{
+    opacity:0;
+    pointer-events:none;
+    transition:opacity 0.4s ease;
+}
+
+/* FORM CONTAINER */
+.form-container{
+    position:relative;
+    height:350px;
+    overflow:hidden;
+    transition:height 1s ease;
+}
+
+/* FORM */
+.form{
+    position:absolute;
+    width:100%;
+    top:0;
+    left:0;
+    transition:all 1s ease;
+    opacity:0;
+    pointer-events:none;
+}
+
+/* LOGIN FORM */
+#loginForm{
+    transform:translateX(-100%);
+    padding-top:40px;
+}
+
+#loginForm.active{
+    transform:translateX(0%);
+    opacity:1;
+    pointer-events:all;
+}
+
+/* REGISTER FORM */
+#registerForm{
+    transform:translateX(100%);
+}
+
+#registerForm.active{
+    transform:translateX(0%);
+    opacity:1;
+    pointer-events:all;
+}
+
+/* FORGOT PASSWORD FORM */
+#forgotForm{
+    transform:translateY(60px);
+    padding-top:10px;
+}
+
+#forgotForm.active{
+    transform:translateY(0%);
+    opacity:1;
+    pointer-events:all;
+}
+
+/* LABELS */
+.form-label{
+    display:block;
+    color:white;
+    font-size:18px;
+    margin-bottom:8px;
+    margin-left:5px;
+}
+
+/* INPUT BOX */
+.input-box{
+    width:100%;
+    padding:14px 18px;
+    border:none;
+    border-radius:25px;
+    margin-bottom:14px;
+    font-size:15px;
+    outline:none;
+    background:rgba(255,255,255,0.9);
+}
+
+/* MESSAGE BOX */
+.msg-box{
+    display:none;
+    padding:14px 18px;
+    border-radius:12px;
+    margin-top:5px;
+    margin-bottom:12px;
+    font-size:15px;
+    font-weight:600;
+    border:1px solid transparent;
+}
+.Create{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin-top:10px;
+    margin-bottom:18px;
+
+}
+.Create a{
+    text-decoration:none;
+    color:white;
+    font-size:16px;
+}
+.Create a:hover{
+    text-decoration:underline;
+    
+}
+/* OPTIONS */
+.options{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:5px;
+    margin-bottom:18px;
+}
+
+.remember{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    color:white;
+    font-size:16px;
+}
+
+.options a{
+    text-decoration:none;
+    color:white;
+    font-size:16px;
+}
+
+.options a:hover{
+    text-decoration:underline;
+}
+/* smooth downward movement */
+.options .role-section #registerForm .login-btn{
+    transition:all 1s ease;
+}
+
+/* ROLE SECTION */
+.role-section{
+    margin-top:10px;
+    margin-bottom:25px;
+}
+
+.role-title{
+    color:white;
+    font-size:18px;
+    margin-bottom:12px;
+    margin-left:5px;
+}
+
+/* ROLE BUTTONS */
+.role-buttons{
+    display:flex;
+    justify-content:space-between;
+    gap:15px;
+    padding:0 5px;
+}
+
+.role-btn{
+    flex:1;
+    text-align:center;
+    background:rgba(255,255,255,0.85);
+    padding:10px 0;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:16px;
+    transition:0.3s;
+    border:2px solid transparent;
+}
+
+/* ACTIVE ROLE */
+input[type="radio"]:checked + .role-btn{
+    background:rgb(6,18,43);
+    color:white;
+    font-weight:bold;
+    transform:scale(1.05);
+    border:2px solid white;
+}
+
+/* BUTTON */
+.login-btn{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:25px;
+    background:white;
+    font-size:18px;
+    cursor:pointer;
+    margin-top:10px;
+    transition:1s;
+}
+
+.login-btn:hover{
+    background:#dcdcdc;
+}
+
+/* ── FORGOT PASSWORD EXTRAS ── */
+
+/* Back arrow button */
+.back-btn{
+    background:none;
+    border:none;
+    color:rgba(255,255,255,0.75);
+    font-size:15px;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    gap:6px;
+    margin-bottom:18px;
+    padding:0;
+    transition:color 0.8s;
+}
+
+.back-btn:hover{
+    color:white;
+}
+
+.back-btn svg{
+    width:16px;
+    height:16px;
+    stroke:currentColor;
+    fill:none;
+    stroke-width:2.2;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+}
+
+/* Forgot heading */
+.forgot-heading{
+    color:white;
+    font-size:26px;
+    font-weight:700;
+    margin-bottom:6px;
+}
+
+.forgot-sub{
+    color:rgba(255,255,255,0.6);
+    font-size:14px;
+    margin-bottom:26px;
+    line-height:1.5;
+}
+
+/* OTP row */
+.otp-row{
+    display:flex;
+    gap:10px;
+    margin-bottom:14px;
+}
+
+.otp-row .input-box{
+    margin-bottom:0;
+    flex:1;
+}
+
+.otp-send-btn{
+    white-space:nowrap;
+    padding:0 18px;
+    border:none;
+    border-radius:25px;
+    background:rgba(255,255,255,0.9);
+    font-size:14px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.8s;
+    color:#111;
+}
+
+.otp-send-btn:hover{
+    background:white;
+}
+
+.otp-send-btn:disabled{
+    opacity:0.5;
+    cursor:not-allowed;
+}
+
+/* OTP boxes */
+.otp-boxes{
+    display:flex;
+    gap:10px;
+    margin-bottom:16px;
+    justify-content:center;
+}
+
+.otp-boxes input{
+    width:52px;
+    height:52px;
+    text-align:center;
+    font-size:22px;
+    font-weight:700;
+    border:none;
+    border-radius:12px;
+    background:rgba(255,255,255,0.9);
+    outline:none;
+    transition:box-shadow 0.8s;
+}
+
+.otp-boxes input:focus{
+    box-shadow:0 0 0 3px rgba(255,255,255,0.5);
+}
+
+/* Countdown */
+.countdown{
+    text-align:center;
+    font-size:13px;
+    color:rgba(255,255,255,0.55);
+    margin-bottom:14px;
+    min-height:18px;
+}
+
+/* Step sections */
+.fp-step{
+    display:none;
+}
+.fp-step.active{
+    display:block;
+}
